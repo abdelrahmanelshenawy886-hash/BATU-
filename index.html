@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BATU Guide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- شاشة التحكم بالدخول والتسجيل -->
+    <div id="auth-screen" class="page" style="display:none; overflow-y: auto;">
+        <!-- نموذج تسجيل الدخول (Login) -->
+        <div class="auth-card" id="login-box">
+            <h2>تسجيل الدخول</h2>
+            <p>أدخل بياناتك للوصول إلى الدليل</p>
+            <input type="text" id="login-user" placeholder="اسم المستخدم أو البريد الإلكتروني">
+            <input type="password" id="login-pass" placeholder="كلمة المرور">
+            <button class="login-btn" onclick="handleLogin()">دخول</button>
+            <div class="visitor-link" onclick="toggleAuthBoxes('signup')">ليس لديك حساب؟ إنشاء حساب جديد</div>
+        </div>
+
+        <!-- نموذج إنشاء حساب جديد (Sign Up) -->
+        <div class="auth-card" id="signup-box" style="display: none;">
+            <h2>إنشاء حساب جديد</h2>
+            <p>قم بملء البيانات لإنشاء حسابك</p>
+            <input type="text" id="signup-user" placeholder="اختر اسم مستخدم">
+            <input type="email" id="signup-email" placeholder="البريد الإلكتروني">
+            <input type="password" id="signup-pass" placeholder="اختر كلمة مرور قوية">
+            <button class="login-btn" style="background: #28a745;" onclick="handleSignUp()">تسجيل الحساب</button>
+            <div class="visitor-link" onclick="toggleAuthBoxes('login')">لديك حساب بالفعل؟ تسجيل الدخول</div>
+        </div>
+    </div>
+          
+  <div class="app">
+    <img class="bg" src="images/background.jfif" alt="Background">
+    <div class="overlay"></div>
+
+    <div class="navbar">
+      <div class="logo">BATU Guide</div>
+      <button class="nav-btn" onclick="toggleLang()">🌐</button>
+    </div>
+
+    <!-- HOME -->
+    <div id="home" class="center">
+      <div class="hero">
+        <h1 id="welcome">مرحبًا بك في BATU Guide</h1>
+        <p id="desc">استكشف الجامعة والأقسام والأنشطة</p>
+        <button id="startBtn" class="start-btn" onclick="openPage('main')">ابدأ</button>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div id="main" class="page">
+      <button class="back-btn" onclick="back('home','main')">الرئيسية</button>
+      <div class="grid">
+        <div class="card" onclick="openPage('university')"><img src="images/background.jfif"><div class="card-content" id="cardUniversity">الجامعة</div></div>
+        <div class="card" onclick="openPage('faqs')"><img src="images/faq.jfif"><div class="card-content" id="cardFaqs">الأسئلة الشائعة</div></div>
+        <div class="card" onclick="openPage('activities')"><img src="images/activities.jfif"><div class="card-content" id="cardActivities">الأنشطة</div></div>
+        <div class="card" onclick="openPage('virtual')"><img src="images/virtual.jfif"><div class="card-content" id="cardVirtual">التجول الافتراضي</div></div>
+      </div>
+    </div>
+
+    <!-- UNIVERSITY -->
+    <div id="university" class="page">
+      <button class="back-btn" onclick="back('main','university')">رجوع</button>
+      <div class="grid">
+        <div class="card" onclick="openPage('industry')"><img src="images/manufacturing and energy.jfif"><div class="card-content" id="industryCard">كلية الصناعة والطاقة</div></div>
+        <div class="card" onclick="openPage('health')"><img src="images/science.jfif"><div class="card-content" id="healthCard">كلية العلوم الصحية التطبيقية</div></div>
+      </div>
+    </div>
+
+    <!-- FAQS -->
+    <div id="faqs" class="page">
+      <button class="back-btn" onclick="back('main','faqs')">رجوع</button>
+      <div class="chat-container">
+        <div class="chat-header" id="faqTitle">المساعد الذكي لجامعة BATU</div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="suggestions-box" id="suggestionsBox"></div>
+        <div class="chat-input-area">
+          <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." />
+          <button class="chat-send-btn" id="chatSendBtn" onclick="sendChatMessage()">إرسال</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVITIES -->
+    <div id="activities" class="page">
+        <button class="back-btn" onclick="back('home','activities')">رجوع</button>
+        <div class="grid">
+          <div class="card" onclick="showSectionDetails('sports-info')"><img src="images/sports.jfif"><div class="card-content" id="sportsTxt">رياضة</div></div>
+          <div class="card" onclick="showSectionDetails('events-info')"><img src="images/conference.jfif"><div class="card-content" id="eventsTxt">فعاليات</div></div>
+          <div class="card" onclick="showSectionDetails('triops-info')"><img src="images/travels.jfif"><div class="card-content" id="tripTxt">رحلات</div></div>
+        </div>
+
+        <div class="info" style="margin-top: 20px;">
+          <div id="sports-info" class="details-box" style="display: none; background: rgba(255,255,255,0.9); padding: 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <div class="event-item" style="text-align: right; margin-bottom: 10px; direction: rtl;">
+              <img src="images/football.jfif" alt="دوري كرة القدم" style="width: 100%; max-width: 100%; border-radius: 8px; margin-bottom: 10px; display: block; object-fit: cover;">
+              <h3 style="color: #333; margin: 5px 0;">إطلاق دوري كرة القدم الخماسية بكلية تكنولوجيا الصناعة والطاقة</h3>
+              <p style="color: #666; font-size: 13px; margin: 5px 0;">📅 الأنشطة الرياضية 2025</p>
+              <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 5px 0;">أعلن اتحاد طلاب ورعاية شباب جامعة برج العرب التكنولوجية عن فتح باب التسجيل لدوري كرة القدم الخماسية لطلاب الكلية لتعزيز الروح الرياضية والمنافسة الشريفة.</p>
+            </div>
+          </div>
+
+          <div id="events-info" class="details-box" style="display: none; background: rgba(255,255,255,0.9); padding: 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <div class="event-item" style="text-align: right; margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 15px; direction: rtl;">
+              <img src="images/azhr.jfif" alt="قافلة الأزهر الشريف" style="width: 100%; max-width: 100%; border-radius: 8px; margin-bottom: 10px; display: block; object-fit: cover;">
+              <h3 style="color: #333; margin: 5px 0;">جامعة برج العرب التكنولوجية تستضيف قافلة الأزهر الشريف</h3>
+              <p style="color: #666; font-size: 13px; margin: 5px 0;">📅 الإثنين 20 أكتوبر 2025</p>
+              <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 5px 0;">تستضيف جامعة برج العرب التكنولوجية وفداً من الأزهر الشريف ضمن قافلة شيخ الأزهر بمسرح الجامعة، لتعزيز القيم الأخلاقية والوطنية وتعميق روح الانتماء لدى الطلاب.</p>
+            </div>
+            <div class="event-item" style="text-align: right; margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 15px; direction: rtl;">
+              <img src="images/child.jfif" alt="جامعة الطفل" style="width: 100%; max-width: 100%; border-radius: 8px; margin-bottom: 10px; display: block; object-fit: cover;">
+              <h3 style="color: #333; margin: 5px 0;">اختتام فعاليات جامعة الطفل التكنولوجية بنادي سموحة</h3>
+              <p style="color: #666; font-size: 13px; margin: 5px 0;">📅 فعاليات تعليمية مستمرة</p>
+              <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 5px 0;">جامعة برج العرب التكنولوجية تختتم برنامج "جامعة الطفل" بنادي سموحة بعد 3 أشهر من الأنشطة التعليمية، لتكريم الأطفال المشاركين ودعم مواهبهم في مجالات العلوم والابتكار.</p>
+            </div>
+            <div class="event-item" style="text-align: right; margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 15px; direction: rtl;">
+              <img src="images/no_bullying.jfif" alt="لا للتنمر" style="width: 100%; max-width: 100%; border-radius: 8px; margin-bottom: 10px; display: block; object-fit: cover;">
+              <h3 style="color: #333; margin: 5px 0;">جامعة برج العرب التكنولوجية تطلق مبادرة "لا للتنمر لذوي الهمم"</h3>
+              <p style="color: #666; font-size: 13px; margin: 5px 0;">📅 الأنشطة التوعوية للجامعة</p>
+              <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 5px 0;">نظمت إدارة رعاية الشباب بالجامعة حفلًا لتفعيل المبادرة الرئاسية "مستقبل أفضل للشباب"، شمل ندوة توعوية وفقرات فنية لكورال الجامعة وفريق "أرض الشمس"، لدعم دمج وتمكين ذوي القدرات الخاصة ونشر ثقافة التسامح.</p>
+            </div>
+            <div class="event-item" style="text-align: right; margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 15px; direction: rtl;">
+              <img src="images/orphan_day.jfif" alt="يوم اليتيم" style="width: 100%; max-width: 100%; border-radius: 8px; margin-bottom: 10px; display: block; object-fit: cover;">
+              <h3 style="color: #333; margin: 5px 0;">جامعة برج العرب التكنولوجية تنظم احتفالية بمناسبة «يوم اليتيم»</h3>
+              <p style="color: #666; font-size: 13px; margin: 5px 0;">📅 الدور المجتمعي والإنساني</p>
+              <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 5px 0;">نظمت إدارة رعاية الشباب بالجامعة احتفالية بمناسبة "يوم اليتيم" بحضور أعضاء مجلس الجامعة. وشملت الفعالية أنشطة ترفيهية وتوزيع هدايا وألعاب على الأطفال لإدخال البهجة إلى قلوبهم.</p>
+            </div>
+            <div class="event-item" style="text-align: right; margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 15px; direction: rtl;">
+              <img src="images/waha_connect.jfif" alt="Waha Connect" style="width: 100%; max-width: 100%; border-radius: 8px; margin-bottom: 10px; display: block; object-fit: cover;">
+              <h3 style="color: #333; margin: 5px 0;">انطلاق النسخة الثالثة من فعالية "Waha Connect" بالمنطقة التكنولوجية</h3>
+              <p style="color: #666; font-size: 13px; margin: 5px 0;">📅 ريادة الأعمال والابتكار</p>
+              <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 5px 0;">شهدت المنطقة التكنولوجية ببرج العرب انطلاق النسخة الثالثة من فعالية "Waha Connect" بمشاركة جامعة برج العرب التكنولوجية ونخبة من قادة صناعة الاتصالات، بهدف دعم ريادة الأعمال وتمكين الكفاءات الشابة.</p>
+            </div>
+            <div class="event-item" style="text-align: right; margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 15px; direction: rtl;">
+              <img src="images/dialog_session.jfif" alt="جلسة حوارية" style="width: 100%; max-width: 100%; border-radius: 8px; margin-bottom: 10px; display: block; object-fit: cover;">
+              <h3 style="color: #333; margin: 5px 0;">جلسة حوارية لأمين المجلس الأعلى للتعليم التكنولوجي مع طلاب الجامعة</h3>
+              <p style="color: #666; font-size: 13px; margin: 5px 0;">📅 المستقبل المهني والنقابة</p>
+              <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 5px 0;">استقبلت جامعة برج العرب التكنولوجية الدكتور أحمد الجيوشي في زيارة شملت جلسة حوارية مفتوحة مع الطلاب، حيث أكد على دور الخريجين كركيزة للاقتصاد الوطني وأجاب عن استفساراتهم حول مستقبلهم المهني ونقابة التكنولوجيين.</p>
+            </div>
+            <div class="event-item" style="text-align: right; margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 15px; direction: rtl;">
+              <img src="images/activity_part.jfif" alt="حفل ختام الأنشطة" style="width: 100%; max-width: 100%; border-radius: 8px; margin-bottom: 10px; display: block; object-fit: cover;">
+              <h3 style="color: #333; margin: 5px 0;">حفل ختام الأنشطة الطلابية بجامعة برج العرب التكنولوجية</h3>
+              <p style="color: #666; font-size: 13px; margin: 5px 0;">📅 ختام العام الجامعي</p>
+              <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 5px 0;">نظّمت الجامعة حفل ختام الأنشطة الطلابية للعام الجامعي وسط أجواء احتفالية مبهجة، شملت فقرات فنية ووطنية وتكريمًا للطلاب المتميزين والمساهمين في إنجاح الفعاليات والأنشطة على مدار العام.</p>
+            </div>
+            <div class="event-item" style="text-align: right; margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 15px; direction: rtl;">
+              <img src="images/stay_human.jfif" alt="لقاء لسه إنسان" style="width: 100%; max-width: 100%; border-radius: 8px; margin-bottom: 10px; display: block; object-fit: cover;">
+              <h3 style="color: #333; margin: 5px 0;">مشاركة متميزة لجامعة برج العرب التكنولوجية في لقاء ذوي الهمم "لسه إنسان"</h3>
+              <p style="color: #666; font-size: 13px; margin: 5px 0;">📅 مكتبة الإسكندرية</p>
+              <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 5px 0;">شاركت جامعة برج العرب التكنولوجية في الفعالية الثالثة لذوي الهمم بمكتبة الإسكندرية، حيث استعرض طلابها مشاريع تكنولوجية مبتكرة تدعم دمج وتمكين ذوي الاحتياجات الخاصة في المجتمع.</p>
+            </div>
+            <div class="event-item" style="text-align: right; margin-bottom: 10px; direction: rtl;">
+              <img src="images/medical_insurance.jfif" alt="التأمين الطبي" style="width: 100%; max-width: 100%; border-radius: 8px; margin-bottom: 10px; display: block; object-fit: cover;">
+              <h3 style="color: #333; margin: 5px 0;">ندوة توعوية لطلابها حول نظام التأمين الطبي الشامل</h3>
+              <p style="color: #666; font-size: 13px; margin: 5px 0;">📅 ندوة توعوية صحية</p>
+              <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 5px 0;">نظمت الجامعة ندوة موسعة بالتعاون مع شركات التأمين والوساطة لتعريف الطلاب بآليات الاستفادة من نظام التأمين الطبي الشامل الجديد وحقوقهم الطبية خلال فترة التغطية الممتدة حتى نوفمبر 2026.</p>
+            </div>
+          </div>
+
+          <div id="triops-info" class="details-box" style="display: none; background: rgba(255,255,255,0.9); padding: 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <div class="event-item" style="text-align: right; margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 15px; direction: rtl;">
+              <img src="images/dahab.jfif" alt="رحلة دهب" style="width: 100%; max-width: 100%; border-radius: 8px; margin-bottom: 10px; display: block; object-fit: cover;">
+              <h3 style="color: #333; margin: 5px 0;">اتحد طلاب جامعة برج العرب يُعلن عن الرحلة الثانية إلى أرض السحر "دهب"</h3>
+              <p style="color: #666; font-size: 13px; margin: 5px 0;">📅 الأنشطة الترفيهية والرحلات</p>
+              <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 5px 0;">ينظم اتحاد طلاب الجامعة رحلته الثانية إلى مدينة دهب لأعضاء الاتحاد والطلاب لقضاء وقت ترفيهي مميز ودعم الروابط الطلابية.</p>
+            </div>
+            <div class="event-item" style="text-align: right; margin-bottom: 10px; direction: rtl;">
+              <img src="images/portsaed.jfif" alt="رحلة بورسعيد" style="width: 100%; max-width: 100%; border-radius: 8px; margin-bottom: 10px; display: block; object-fit: cover;">
+              <h3 style="color: #333; margin: 5px 0;">اتحاد طلاب جامعة برج العرب التكنولوجية يختتم رحلته لمدينة بورسعيد</h3>
+              <p style="color: #666; font-size: 13px; margin: 5px 0;">📅 الأنشطة الترفيهية والرحلات</p>
+              <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 5px 0;">نظمت اتحاد طلاب الجامعة رحلة مميزة لمدينة بورسعيد تحت رعاية رئيس الجامعة، شملت زيارة معالم المدينة مثل حديقة فريال وجبل الملح والأسواق المحلية وسط أجواء ممتعة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <!-- VIRTUAL TOUR -->
+    <div id="virtual" class="page">
+      <button class="back-btn" onclick="back('main','virtual')">رجوع</button>
+      <iframe src="https://kuula.co/share/collection/7MWpX?logo=0&info=0&fs=1&vr=1&zoom=1&sd=1&thumbs=1"></iframe>
+    </div>
+
+    <!-- INDUSTRY & ENERGY -->
+    <div id="industry" class="page">
+      <button class="back-btn" onclick="back('university','industry')">رجوع</button>
+      <div class="grid">
+        <div class="card" onclick="openPage('it')"><img src="images/it.jfif"><div class="card-content" id="itTxt">تكنولوجيا المعلومات</div></div>
+        <div class="card" onclick="openPage('food')"><img src="images/food.jfif"><div class="card-content" id="foodTxt">تكنولوجيا تصنيع غذائي</div></div>
+        <div class="card" onclick="openPage('railway')"><img src="images/railway.jfif"><div class="card-content" id="railwayTxt">تكنولوجيا سكك الحديد</div></div>
+        <div class="card" onclick="openPage('tractor')"><img src="images/tractor.jfif"><div class="card-content" id="tractorTxt">تكنولوجيا الجرارات الزراعية</div></div>
+        <div class="card" onclick="openPage('textile')"><img src="images/fabric.jfif"><div class="card-content" id="textileTxt">تكنولوجيا الغزل والنسيج</div></div>
+      </div>
+    </div>
+
+    <!-- HEALTH -->
+    <div id="health" class="page">
+      <button class="back-btn" onclick="back('university','health')">رجوع</button>
+      <div class="grid">
+        <div class="card" onclick="openPage('dental')"><img src="images/teeth.jfif"><div class="card-content" id="dentalTxt">تكنولوجيا تركيبات الأسنان</div></div>
+        <div class="card" onclick="openPage('pharma')"><img src="images/medicine.jfif"><div class="card-content" id="pharmaTxt">تكنولوجيا الإنتاج الدوائي</div></div>
+        <div class="card" onclick="openPage('care')"><img src="images/care.jfif"><div class="card-content" id="careTxt">تكنولوجيا الرعاية الصحية</div></div>
+        <div class="card" onclick="openPage('healthit')"><img src="images/ithealth.jfif"><div class="card-content" id="healthItTxt">IT Health</div></div>
+      </div>
+    </div>
+
+
+    <!-- ==================== تفاصيل الأقسام (صناعة وطاقة) ==================== -->
+
+    <!-- 1. تكنولوجيا المعلومات IT -->
+    <div id="it" class="page">
+      <button class="back-btn" onclick="closeDetails('it'); back('industry','it')">رجوع</button>
+      <div class="info">
+        <h2 id="itTitle">تكنولوجيا المعلومات</h2>
+        <div class="sub-grid">
+          <div class="sub-card" onclick="showSectionDetails('it-info')"><h3>معلومات عن القسم</h3><p>تعرف على طبيعة الدراسة داخل القسم</p></div>
+          <div class="sub-card" onclick="showSectionDetails('it-careers')"><h3>مجالات العمل</h3><p>أين يمكنك العمل بعد التخرج؟</p></div>
+          <div class="sub-card" onclick="showSectionDetails('it-subjects')"><h3>الخطة الدراسية (الجدول)</h3><p>اضغط لاختيار الفرقة وعرض المناهج</p></div>
+        </div>
+        <div id="it-info" class="details-box">
+          <p>يهدف قسم <strong>تكنولوجيا المعلومات (IT)</strong> إلى إعداد جيل متميز من التكنولوجيين المؤهلين في مجالات البرمجة، إدارة الشبكات، هندسة البرمجيات، والأمن السيبراني، مع التركيز على التطبيقات العملية المواكبة للثورة الصناعية الرابعة تلبيةً لاحتياجات سوق العمل المحلي والدولي.</p>
+        </div>
+        <div id="it-careers" class="details-box">
+          <p>تتعدد مجالات العمل المتاحة لخريجي القسم وتشمل:</p>
+          <ul>
+            <li>مهندس شبكات ومسؤول عن البنية التحتية للمعلومات (Network Engineer).</li>
+            <li>مطور برمجيات وتطبيقات الهواتف الذكية (Software / Mobile Developer).</li>
+            <li>متخصص في هندسة وتحليل البيانات والذكاء الاصطناعي (Machine Learning Specialist).</li>
+            <li>مسؤول أمن المعلومات والأمن السيبراني (Cyber Security Administrator).</li>
+            <li>مطور ومصمم نظم برمجية مدمجة وإنترنت الأشياء (Embedded Systems Developer).</li>
+          </ul>
+        </div>
+        <div id="it-subjects" class="details-box">
+          <div class="years-selector">
+            <button class="year-btn" onclick="showYearTable('it', 'year1', this)">السنة الدراسية الأولى</button>
+            <button class="year-btn" onclick="showYearTable('it', 'year2', this)">السنة الدراسية الثانية</button>
+            <button class="year-btn" onclick="showYearTable('it', 'year3', this)">السنة الدراسية الثالثة</button>
+            <button class="year-btn" onclick="showYearTable('it', 'year4', this)">السنة الدراسية الرابعة</button>
+          </div>
+          <div id="it-year1" class="year-content">
+
+          <div class="term-section">
+            <div class="term-title">الفصل الدراسي الأول</div>
+            <table class="subjects-table">
+              <thead>
+                <tr><th>المادة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Cyber Security</td></tr>
+                <tr><td>Information Technology Fundamentals</td></tr>
+                <tr><td>English Language 1</td></tr>
+                <tr><td>Mathematics 1</td></tr>
+                <tr><td>Physics</td></tr>
+                <tr><td>Python Programming Fundamentals</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="term-section">
+            <div class="term-title">الفصل الدراسي الثاني</div>
+            <table class="subjects-table">
+              <thead>
+                <tr><th>المادة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Programming Essentials in C</td></tr>
+                <tr><td>Cyber Security Essentials</td></tr>
+                <tr><td>Introduction to IoT & Connecting Things</td></tr>
+                <tr><td>Microsoft Office</td></tr>
+                <tr><td>Technical English 2</td></tr>
+                <tr><td>Mathematics 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <div id="it-year2" class="year-content">
+
+          <div class="term-section">
+            <div class="term-title">الفصل الدراسي الأول</div>
+            <table class="subjects-table">
+              <thead>
+                <tr><th>المادة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>أساسيات اللينكس</td></tr>
+                <tr><td>أساسيات البرمجة في لغة C++</td></tr>
+                <tr><td>برمجة الويب 1</td></tr>
+                <tr><td>مقدمة لقاعدة البيانات</td></tr>
+                <tr><td>الهندسة الرقمية</td></tr>
+                <tr><td>نظام التشغيل</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="term-section">
+            <div class="term-title">الفصل الدراسي الثاني</div>
+            <table class="subjects-table">
+              <thead>
+                <tr><th>المادة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Java Programming 1</td></tr>
+                <tr><td>Web Programming 2</td></tr>
+                <tr><td>CCNA Essentials</td></tr>
+                <tr><td>Database Structure</td></tr>
+                <tr><td>Database Programming</td></tr>
+                <tr><td>Capstone Design</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <div id="it-year3" class="year-content">
+
+          <h3 style="margin-top:20px;">Software Track</h3>
+
+          <div class="term-section">
+            <div class="term-title">الفصل الدراسي الأول</div>
+            <table class="subjects-table">
+              <thead><tr><th>المادة</th></tr></thead>
+              <tbody>
+                <tr><td>Advanced Programming in C</td></tr>
+                <tr><td>Data Communications</td></tr>
+                <tr><td>Java Programming 2</td></tr>
+                <tr><td>Computer Architecture</td></tr>
+                <tr><td>Microcomputers</td></tr>
+                <tr><td>Computer Graphics</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="term-section">
+            <div class="term-title">الفصل الدراسي الثاني</div>
+            <table class="subjects-table">
+              <thead><tr><th>المادة</th></tr></thead>
+              <tbody>
+                <tr><td>Advanced Programming in C++</td></tr>
+                <tr><td>Algorithms</td></tr>
+                <tr><td>Mobile Programming 1</td></tr>
+                <tr><td>Network Programming</td></tr>
+                <tr><td>Software Engineering</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top:30px;">Network Track</h3>
+
+          <div class="term-section">
+            <div class="term-title">الفصل الدراسي الأول</div>
+            <table class="subjects-table">
+              <thead><tr><th>المادة</th></tr></thead>
+              <tbody>
+                <tr><td>CCNA 2 Basics</td></tr>
+                <tr><td>Java Programming</td></tr>
+                <tr><td>Data Communications</td></tr>
+                <tr><td>Network Management</td></tr>
+                <tr><td>Microcomputers</td></tr>
+                <tr><td>Computer Architecture</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="term-section">
+            <div class="term-title">الفصل الدراسي الثاني</div>
+            <table class="subjects-table">
+              <thead><tr><th>المادة</th></tr></thead>
+              <tbody>
+                <tr><td>CCNA 3 Essentials</td></tr>
+                <tr><td>Network Programming</td></tr>
+                <tr><td>CCNA Security</td></tr>
+                <tr><td>Embedded Systems</td></tr>
+                <tr><td>Distributed Systems</td></tr>
+                <tr><td>Software Engineering</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <div id="it-year4" class="year-content">
+
+          <h3 style="margin-top:20px;">Software Track</h3>
+
+          <div class="term-section">
+            <div class="term-title">الفصل الدراسي الأول</div>
+            <table class="subjects-table">
+              <thead><tr><th>المادة</th></tr></thead>
+              <tbody>
+                <tr><td>Artificial Intelligence</td></tr>
+                <tr><td>Internet of Things (IoT)</td></tr>
+                <tr><td>Windows Programming</td></tr>
+                <tr><td>Signal Processing</td></tr>
+                <tr><td>Mobile Programming 2</td></tr>
+                <tr><td>Server Administration</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="term-section">
+            <div class="term-title">الفصل الدراسي الثاني</div>
+            <table class="subjects-table">
+              <thead><tr><th>المادة</th></tr></thead>
+              <tbody>
+                <tr><td>Robotics</td></tr>
+                <tr><td>Windows Programming 2</td></tr>
+                <tr><td>Big Data Analysis</td></tr>
+                <tr><td>IoT Security</td></tr>
+                <tr><td>Machine Learning</td></tr>
+                <tr><td>Entrepreneurship</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top:30px;">Network Track</h3>
+
+          <div class="term-section">
+            <div class="term-title">الفصل الدراسي الأول</div>
+            <table class="subjects-table">
+              <thead><tr><th>المادة</th></tr></thead>
+              <tbody>
+                <tr><td>Artificial Intelligence</td></tr>
+                <tr><td>Internet of Things (IoT)</td></tr>
+                <tr><td>CCNA Cybersecurity</td></tr>
+                <tr><td>CCNA 4</td></tr>
+                <tr><td>Encryption Algorithms</td></tr>
+                <tr><td>CCNA 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="term-section">
+            <div class="term-title">الفصل الدراسي الثاني</div>
+            <table class="subjects-table">
+              <thead><tr><th>المادة</th></tr></thead>
+              <tbody>
+                <tr><td>CCNP Route</td></tr>
+                <tr><td>CCNP Switch</td></tr>
+                <tr><td>Big Data Analysis</td></tr>
+                <tr><td>IoT Security</td></tr>
+                <tr><td>Machine Learning</td></tr>
+                <tr><td>Entrepreneurship</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- 2. تكنولوجيا تصنيع غذائي -->
+    <div id="food" class="page">
+      <button class="back-btn" onclick="closeDetails('food'); back('industry','food')">رجوع</button>
+      <div class="info">
+        <h2 id="foodTitle">تكنولوجيا تصنيع غذائي</h2>
+        <div class="sub-grid">
+          <div class="sub-card" onclick="showSectionDetails('food-info')"><h3>معلومات عن القسم</h3><p>تعرف على طبيعة الدراسة داخل القسم</p></div>
+          <div class="sub-card" onclick="showSectionDetails('food-careers')"><h3>مجالات العمل</h3><p>أين يمكنك العمل بعد التخرج؟</p></div>
+          <div class="sub-card" onclick="showSectionDetails('food-subjects')"><h3>الخطة الدراسية (الجدول)</h3><p>اضغط لاختيار الفرقة وعرض المناهج</p></div>
+        </div>
+        <div id="food-info" class="details-box">
+          <p>يركز قسم <strong>تكنولوجيا التصنيع الغذائي</strong> على تزويد الطلاب بالمعارف والتقنيات الحديثة في مجالات حفظ الأغذية وتصنيعها، مراقبة الجودة والسلامة الغذائية، الكيمياء الحيوية للأغذية، وتصميم خطوط الإنتاج بالمصانع لضمان تقديم منتج غذائي صحي وآمن.</p>
+        </div>
+        <div id="food-careers" class="details-box">
+          <p>يمكن لخريجي قسم التصنيع الغذائي العمل في:</p>
+          <ul>
+            <li>مراقبة وضمان الجودة بمصانع وشركات المنتجات الغذائية (QA / QC Specialist).</li>
+            <li>إدارة وتطوير خطوط الإنتاج والتشغيل في كبرى مصانع الأغذية والمشروبات.</li>
+            <li>الهيئات الرقابية والمنظمات الحكومية المعنية بسلامة الغذاء.</li>
+            <li>تطوير وبحث المنتجات الغذائية الجديدة (R&D).</li>
+          </ul>
+        </div>
+        <div id="food-subjects" class="details-box">
+          <div class="years-selector">
+            <button class="year-btn" onclick="showYearTable('food', 'year1', this)">السنة الدراسية الأولى</button>
+            <button class="year-btn" onclick="showYearTable('food', 'year2', this)">السنة الدراسية الثانية</button>
+            <button class="year-btn" onclick="showYearTable('food', 'year3', this)">السنة الدراسية الثالثة</button>
+            <button class="year-btn" onclick="showYearTable('food', 'year4', this)">السنة الدراسية الرابعة</button>
+          </div>
+          <div id="food-year1" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Food Preservation Fundamentals</td></tr>
+                  <tr><td>Dairy Principles</td></tr>
+                  <tr><td>General Chemistry</td></tr>
+                  <tr><td>Information Technology</td></tr>
+                  <tr><td>Food Safety</td></tr>
+                  <tr><td>Academic Communication Skills</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Cereal Products Technology</td></tr>
+                  <tr><td>Applied Mathematics</td></tr>
+                  <tr><td>Meat & Meat Products Technology</td></tr>
+                  <tr><td>Food Biochemistry</td></tr>
+                  <tr><td>Food Economics & Marketing</td></tr>
+                  <tr><td>Food Microbiology</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <div id="food-year2" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Organic Chemistry</td></tr>
+                  <tr><td>Entrepreneurship</td></tr>
+                  <tr><td>English Language 2</td></tr>
+                  <tr><td>Food Additives</td></tr>
+                  <tr><td>Food Microbiology</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Physics</td></tr>
+                  <tr><td>Food Nutrition</td></tr>
+                  <tr><td>Human Nutrition</td></tr>
+                  <tr><td>Chemistry of Food Components</td></tr>
+                  <tr><td>Principles of Oils</td></tr>
+                  <tr><td>Specialized English Language</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <div id="food-year3" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Food Factory Sanitation</td></tr>
+                  <tr><td>Applied Mechanics</td></tr>
+                  <tr><td>English Language 3</td></tr>
+                  <tr><td>Modern Trends in Food Preservation</td></tr>
+                  <tr><td>Technical Reports</td></tr>
+                  <tr><td>Packaging Fundamentals</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Enzyme Technology</td></tr>
+                  <tr><td>Food Evaluation & Legislation Monitoring</td></tr>
+                  <tr><td>Food Manufacturing Engineering</td></tr>
+                  <tr><td>Statistics</td></tr>
+                  <tr><td>English Language 4</td></tr>
+                  <tr><td>Chemistry & Technology of Essential Oils</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <div id="food-year4" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Food Technology Evolution</td></tr>
+                  <tr><td>Food Economics & Marketing Principles</td></tr>
+                  <tr><td>Sugar & Confectionery Fundamentals</td></tr>
+                  <tr><td>Liquid Milk & Thermal Treatments</td></tr>
+                  <tr><td>Fruit & Vegetable Technology</td></tr>
+                  <tr><td>Food Drying Technology</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Introduction to Management & Leadership</td></tr>
+                  <tr><td>Refrigeration & Freezing Technology</td></tr>
+                  <tr><td>Juice & Natural Concentrates Technology</td></tr>
+                  <tr><td>Effect of Processing on Nutritional Value</td></tr>
+                  <tr><td>Food Spoilage</td></tr>
+                  <tr><td>Graduation Project 2</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. تكنولوجيا سكك الحديد -->
+    <div id="railway" class="page">
+      <button class="back-btn" onclick="closeDetails('railway'); back('industry','railway')">رجوع</button>
+      <div class="info">
+        <h2 id="railwayTitle">تكنولوجيا سكك الحديد</h2>
+        <div class="sub-grid">
+          <div class="sub-card" onclick="showSectionDetails('railway-info')"><h3>معلومات عن القسم</h3><p>تعرف على طبيعة الدراسة داخل القسم</p></div>
+          <div class="sub-card" onclick="showSectionDetails('railway-careers')"><h3>مجالات العمل</h3><p>أين يمكنك العمل بعد التخرج؟</p></div>
+          <div class="sub-card" onclick="showSectionDetails('railway-subjects')"><h3>الخطة الدراسية (الجدول)</h3><p>اضغط لاختيار الفرقة وعرض المناهج</p></div>
+        </div>
+        <div id="railway-info" class="details-box">
+          <p>يختص قسم <strong>تكنولوجيا سكك الحديد</strong> بدراسة النظم الميكانيكية والكهربائية والإلكترونية الخاصة بالقاطرات وعربات السكك الحديدية والمترو، بالإضافة إلى تدريب الطلاب على تصميم وإدارة أنظمة الإشارات، صيانة المسارات، والتحكم الآلي لضمان تشغيل آمن ومستدام لشبكات النقل.</p>
+        </div>
+        <div id="railway-careers" class="details-box">
+          <p>تشمل مجالات عمل خريجي تكنولوجيا سكك الحديد ما يلي:</p>
+          <ul>
+            <li>الهيئة القومية لسكك حديد مصر وهيئات مترو الأنفاق والقطارات الكهربائية السريعة (LRT / Monorail).</li>
+            <li>شركات تشغيل وصيانة وتطوير القطارات والقاطرات.</li>
+            <li>الإشراف الفني وهندسة صيانة الإشارات والتحكم والأنظمة اللاسلكية بالسكك الحديدية.</li>
+          </ul>
+        </div>
+        <div id="railway-subjects" class="details-box">
+          <div class="years-selector">
+            <button class="year-btn" onclick="showYearTable('railway', 'year1', this)">السنة الدراسية الأولى</button>
+            <button class="year-btn" onclick="showYearTable('railway', 'year2', this)">السنة الدراسية الثانية</button>
+            <button class="year-btn" onclick="showYearTable('railway', 'year3', this)">السنة الدراسية الثالثة</button>
+            <button class="year-btn" onclick="showYearTable('railway', 'year4', this)">السنة الدراسية الرابعة</button>
+          </div>
+          <div id="railway-year1" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Occupational Safety & Health</td></tr>
+                  <tr><td>Fundamentals of Electronic-Electrical Technology</td></tr>
+                  <tr><td>Mathematics 1</td></tr>
+                  <tr><td>Information Technology</td></tr>
+                  <tr><td>English Language</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Braking Systems</td></tr>
+                  <tr><td>Physics</td></tr>
+                  <tr><td>Thermal Machines</td></tr>
+                  <tr><td>Basic Elements of Railways</td></tr>
+                  <tr><td>Marketing Principles</td></tr>
+                  <tr><td>Technical Reports</td></tr>
+                  <tr><td>Social Issues</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <div id="railway-year2" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Power Unit (Locomotives)</td></tr>
+                  <tr><td>Refrigeration & Air Conditioning</td></tr>
+                  <tr><td>Railway Connections & Rail Welding</td></tr>
+                  <tr><td>Train Maintenance</td></tr>
+                  <tr><td>Specialized English Language</td></tr>
+                  <tr><td>Train Operation</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Engine Parts Disassembly, Assembly & Repair</td></tr>
+                  <tr><td>Electrical Machinery Repair</td></tr>
+                  <tr><td>Electrical Circuits & Testing Devices</td></tr>
+                  <tr><td>Railway Maintenance & Drainage</td></tr>
+                  <tr><td>Entrepreneurship</td></tr>
+                  <tr><td>Graduation Project</td></tr>
+                  <tr><td>Professional Ethics</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <div id="railway-year3" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Applied Mechanics</td></tr>
+                  <tr><td>Diesel Engine Injection Pumps & Injectors</td></tr>
+                  <tr><td>Types & Testing of Railway Track Assembly Elements</td></tr>
+                  <tr><td>English Language 3</td></tr>
+                  <tr><td>Welded Railway Lines & Maintenance Methods</td></tr>
+                  <tr><td>Railway Line Testing</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Train Positioning Equipment</td></tr>
+                  <tr><td>Statistics</td></tr>
+                  <tr><td>Characteristics & Equipment of Rolling Stock</td></tr>
+                  <tr><td>Locomotives & Other Rolling Stock</td></tr>
+                  <tr><td>Communication & Presentation Skills</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <div id="railway-year4" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Power Supply, Signaling & Systems</td></tr>
+                  <tr><td>Power & Control Cables & System Faults</td></tr>
+                  <tr><td>Train Inspection</td></tr>
+                  <tr><td>Computer Networks</td></tr>
+                  <tr><td>Electric Brake Control System</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Signaling & Intersections</td></tr>
+                  <tr><td>Power Center Applications</td></tr>
+                  <tr><td>Solar & Wind Power Center Applications in Railway Services</td></tr>
+                  <tr><td>Electrical Control Circuits</td></tr>
+                  <tr><td>Signaling & Interlocking</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. تكنولوجيا الجرارات الزراعية -->
+    <div id="tractor" class="page">
+      <button class="back-btn" onclick="closeDetails('tractor'); back('industry','tractor')">رجوع</button>
+      <div class="info">
+        <h2 id="tractorTitle">تكنولوجيا الجرارات الزراعية</h2>
+        <div class="sub-grid">
+          <div class="sub-card" onclick="showSectionDetails('tractor-info')"><h3>معلومات عن القسم</h3><p>تعرف على طبيعة الدراسة داخل القسم</p></div>
+          <div class="sub-card" onclick="showSectionDetails('tractor-careers')"><h3>مجالات العمل</h3><p>أين يمكنك العمل بعد التخرج؟</p></div>
+          <div class="sub-card" onclick="showSectionDetails('tractor-subjects')"><h3>الخطة الدراسية (الجدول)</h3><p>اضغط لاختيار الفرقة وعرض المناهج</p></div>
+        </div>
+        <div id="tractor-info" class="details-box">
+          <p>يهتم قسم <strong>تكنولوجيا الجرارات والمعدات الزراعية</strong> بإعداد كوادر قادرة على التعامل الفني التكنولوجي مع محركات الديزل، منظومات الري والصرف والميكنة، وإدارة وصيانة الجرارات والآلات الثقيلة المستخدمة في المشاريع الزراعية القومية واستصلاح الأراضي.</p>
+        </div>
+        <div id="tractor-careers" class="details-box">
+          <p>يتيح هذا القسم للخريجين فرص عمل واعدة في مجالات مثل:</p>
+          <ul>
+            <li>شركات ومصانع تصنيع وصيانة المعدات والآلات الزراعية والجرارات.</li>
+            <li>المشاريع الزراعية القومية الكبرى والمزارع الذكية الحديثة (إدارياً وفنياً).</li>
+            <li>توكيلات قطع غيار وصيانة المعدات الهيدروليكية ومحركات الديزل الثقيلة.</li>
+          </ul>
+        </div>
+        <div id="tractor-subjects" class="details-box">
+          <div class="years-selector">
+            <button class="year-btn" onclick="showYearTable('tractor', 'year1', this)">السنة الدراسية الأولى</button>
+            <button class="year-btn" onclick="showYearTable('tractor', 'year2', this)">السنة الدراسية الثانية</button>
+            <button class="year-btn" onclick="showYearTable('tractor', 'year3', this)">السنة الدراسية الثالثة</button>
+            <button class="year-btn" onclick="showYearTable('tractor', 'year4', this)">السنة الدراسية الرابعة</button>
+          </div>
+          <div id="tractor-year1" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>English Language 1</td></tr>
+                  <tr><td>Information Technology</td></tr>
+                  <tr><td>Mathematics</td></tr>
+                  <tr><td>Engineering Drawing & Projection</td></tr>
+                  <tr><td>Foundation Workshops</td></tr>
+                  <tr><td>Occupational Safety and Health</td></tr>
+                  <tr><td>Basics of Agricultural Equipment Technology</td></tr>
+                  <tr><td>Elective 1 (University)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>History of Technology</td></tr>
+                  <tr><td>Physics</td></tr>
+                  <tr><td>Engine of Agricultural Machinery</td></tr>
+                  <tr><td>Systems Coordination of Maintenance and Landscaping</td></tr>
+                  <tr><td>Irrigation and Drainage Systems</td></tr>
+                  <tr><td>Field Training 1</td></tr>
+                  <tr><td>Elective 2 (Faculty)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <div id="tractor-year2" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Human Rights and Egyptian Labor Law</td></tr>
+                  <tr><td>Industrial Drawing</td></tr>
+                  <tr><td>English Technical Language</td></tr>
+                  <tr><td>Principles of Electrical and Electronic Technology</td></tr>
+                  <tr><td>Tractor Technology</td></tr>
+                  <tr><td>Survey and Applications</td></tr>
+                  <tr><td>Elective 3 (Specialist)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Profession Ethics</td></tr>
+                  <tr><td>Technical Reports</td></tr>
+                  <tr><td>Entrepreneurship</td></tr>
+                  <tr><td>Systems of Cultivating Field Crops</td></tr>
+                  <tr><td>Pumps</td></tr>
+                  <tr><td>Elective 4 (Specialist)</td></tr>
+                  <tr><td>Graduation Project-1</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <div id="tractor-year3" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>English Language 2</td></tr>
+                  <tr><td>Applied Mechanics</td></tr>
+                  <tr><td>Engineering Measurements</td></tr>
+                  <tr><td>Fundamentals of Thermodynamics and Heat Transfer</td></tr>
+                  <tr><td>Planning and Management of Tractor and Agricultural Equipment Workshops</td></tr>
+                  <tr><td>Elective 5 (Specialist)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Topics in Energy, Water & Environmental Issues</td></tr>
+                  <tr><td>Statistics</td></tr>
+                  <tr><td>Fundamentals of Fluid Mechanics</td></tr>
+                  <tr><td>Traction and Soil Mechanics</td></tr>
+                  <tr><td>Elective 6 (Specialist)</td></tr>
+                  <tr><td>Field Training 2</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <div id="tractor-year4" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Specialist Technical Drawing (with PC)</td></tr>
+                  <tr><td>Land Reclamation Equipment</td></tr>
+                  <tr><td>Automated Service Stations</td></tr>
+                  <tr><td>Control Systems for Agricultural Equipment</td></tr>
+                  <tr><td>Greenhouse Farming Systems</td></tr>
+                  <tr><td>Elective 7 (Specialist)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Communication and Presentation Skills</td></tr>
+                  <tr><td>Agricultural Waste Recycling Equipment</td></tr>
+                  <tr><td>Electrical and Electronic Systems for Tractors and Agricultural Equipment</td></tr>
+                  <tr><td>New and Renewable Energy</td></tr>
+                  <tr><td>Elective 8 (Specialist)</td></tr>
+                  <tr><td>Graduation Project-2</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 5. تكنولوجيا الغزل والنسيج -->
+    <div id="textile" class="page">
+      <button class="back-btn" onclick="closeDetails('textile'); back('industry','textile')">رجوع</button>
+      <div class="info">
+        <h2 id="textileTitle">تكنولوجيا الغزل والنسيج</h2>
+        <div class="sub-grid">
+          <div class="sub-card" onclick="showSectionDetails('textile-info')"><h3>معلومات عن القسم</h3><p>تعرف على طبيعة الدراسة داخل القسم</p></div>
+          <div class="sub-card" onclick="showSectionDetails('textile-careers')"><h3>مجالات العمل</h3><p>أين يمكنك العمل بعد التخرج؟</p></div>
+          <div class="sub-card" onclick="showSectionDetails('textile-subjects')"><h3>الخطة الدراسية (الجدول)</h3><p>اضغط لاختيار الفرقة وعرض المناهج</p></div>
+        </div>
+        <div id="textile-info" class="details-box">
+          <p>يتناول قسم <strong>تكنولوجيا الغزل والنسيج</strong> المبادئ الهندسية والتكنولوجية لتحويل الألياف والنسيج إلى منتجات جاهزة، والتعرف على أساسيات وميكانيكا ماكينات الغزل، تقنيات الصباغة والطباعة، واختبارات جودة المنسوجات تماشياً مع متطلبات التطوير الصناعي.</p>
+        </div>
+        <div id="textile-careers" class="details-box">
+          <p>تتمثل مجالات عمل خريجي قسم الغزل والنسيج في:</p>
+          <ul>
+            <li>شركات ومصانع الغزل والنسيج والملابس الجاهزة (مهندس جودة أو تشغيل خطوط إنتاج).</li>
+            <li>إدارة أقسام الصباغة والتجهيز والطباعة النسيجية.</li>
+            <li>مختبرات ومعامل الفحص الفني واختبارات النسيج والجودة المتخصصة.</li>
+          </ul>
+        </div>
+        <div id="textile-subjects" class="details-box">
+          <div class="years-selector">
+            <button class="year-btn" onclick="showYearTable('textile', 'year1', this)">السنة الدراسية الأولى</button>
+            <button class="year-btn" onclick="showYearTable('textile', 'year2', this)">السنة الدراسية الثانية</button>
+            <button class="year-btn" onclick="showYearTable('textile', 'year3', this)">السنة الدراسية الثالثة</button>
+            <button class="year-btn" onclick="showYearTable('textile', 'year4', this)">السنة الدراسية الرابعة</button>
+          </div>
+          <div id="textile-year1" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>English Language 1</td></tr>
+                  <tr><td>Information Technology</td></tr>
+                  <tr><td>Mathematics</td></tr>
+                  <tr><td>Physics</td></tr>
+                  <tr><td>Workshop Basics</td></tr>
+                  <tr><td>Textile Structures 1</td></tr>
+                  <tr><td>Textile Preparations</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>English Language 2</td></tr>
+                  <tr><td>Electronics Technology Basics</td></tr>
+                  <tr><td>Engineering Drawing</td></tr>
+                  <tr><td>Preventive and Corrective Maintenance</td></tr>
+                  <tr><td>Textile Raw Materials</td></tr>
+                  <tr><td>Weaving Machinery 1</td></tr>
+                  <tr><td>Field Training</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <div id="textile-year2" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>History of Technology</td></tr>
+                  <tr><td>Technical Writing and Oral Presentation</td></tr>
+                  <tr><td>Spinning Technology and Yarn Production</td></tr>
+                  <tr><td>Maintenance Management and Monitoring</td></tr>
+                  <tr><td>Textile Structures 2</td></tr>
+                  <tr><td>Knitting Technology</td></tr>
+                  <tr><td>Industrial Chemistry</td></tr>
+                  <tr><td>Applied Project Models</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Professional Ethics and Egyptian Labor Law</td></tr>
+                  <tr><td>Technical English Language</td></tr>
+                  <tr><td>Weaving Machinery 2</td></tr>
+                  <tr><td>Spinning Machinery 1</td></tr>
+                  <tr><td>Maintenance Catalog Reading</td></tr>
+                  <tr><td>Computer-Aided Design (CAD)</td></tr>
+                  <tr><td>Graduation Project</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <div id="textile-year3" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Introduction to Management and Leadership</td></tr>
+                  <tr><td>Applied Mechanics</td></tr>
+                  <tr><td>Weaving Machinery 3</td></tr>
+                  <tr><td>Spinning Machinery 2</td></tr>
+                  <tr><td>Fabric Analysis and Specifications</td></tr>
+                  <tr><td>Elective Specialist Course 1</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Human Rights</td></tr>
+                  <tr><td>Principles of Marketing</td></tr>
+                  <tr><td>Specialized Training</td></tr>
+                  <tr><td>Spinning and Weaving Testing</td></tr>
+                  <tr><td>Dyeing and Printing Technology</td></tr>
+                  <tr><td>Elective Specialist Course 2</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <div id="textile-year4" class="year-content">
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Elective 1</td></tr>
+                  <tr><td>Elective 3</td></tr>
+                  <tr><td>Fabric Analysis and Specifications (2)</td></tr>
+                  <tr><td>Knitting Technology (2)</td></tr>
+                  <tr><td>Textile Quality Systems</td></tr>
+                  <tr><td>Elective Specialist Course (3)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الفصل الدراسي الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Elective 2</td></tr>
+                  <tr><td>Production Systems</td></tr>
+                  <tr><td>Production and Maintenance Costs</td></tr>
+                  <tr><td>Carpet Production Technology</td></tr>
+                  <tr><td>Elective Specialist Course (4)</td></tr>
+                  <tr><td>Graduation Project</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== تفاصيل الأقسام (علوم صحية تطبيقة) ==================== -->
+
+    <!-- 1. تكنولوجيا تركيبات الأسنان -->
+    <div id="dental" class="page">
+      <button class="back-btn" onclick="closeDetails('dental'); back('health','dental')">رجوع</button>
+      <div class="info">
+        <h2 id="dentalTitle">تكنولوجيا تركيبات الأسنان</h2>
+        <div class="sub-grid">
+          <div class="sub-card" onclick="showSectionDetails('dental-info')"><h3>معلومات عن القسم</h3><p>تعرف على طبيعة الدراسة داخل القسم</p></div>
+          <div class="sub-card" onclick="showSectionDetails('dental-careers')"><h3>مجالات العمل</h3><p>أين يمكنك العمل بعد التخرج؟</p></div>
+          <div class="sub-card" onclick="showSectionDetails('dental-subjects')"><h3>الخطة الدراسية (الجدول)</h3><p>اضغط لاختيار الفرقة وعرض المناهج</p></div>
+        </div>
+        <div id="dental-info" class="details-box">
+    <p>
+        يهدف قسم <strong>تكنولوجيا تركيبات الأسنان</strong> إلى إعداد تقنيين متميزين ومؤهلين بالمعارف والمهارات العملية اللازمة لتصميم وتصنيع جميع أنواع التركيبات السنية (الثابتة والمتحركة) وأجهزة تقويم الأسنان، باستخدام أحدث التقنيات الرقمية وأنظمة التصميم والخرط الحاسوبي (CAD/CAM) تلبيةً لمتطلبات قطاع طب الأسنان.
+    </p>
+</div>
+        <div id="dental-careers" class="details-box">
+    <p>يمكن لخريجي القسم العمل في:</p>
+    <ul>
+        <li>إدارة وتشغيل معامل تركيبات الأسنان الخاصة والحكومية.</li>
+        <li>تقني متخصص في تصميم التركيبات الرقمية بأنظمة CAD/CAM.</li>
+        <li>مساعد فني في عيادات ومراكز طب الأسنان الكبرى وتجهيزاتها.</li>
+        <li>أخصائي تسويق ودعم فني لدى شركات ومستلزمات طب وتكنولوجيا الأسنان.</li>
+    </ul>
+</div>
+        <div id="dental-subjects" class="details-box">
+          <div class="years-selector">
+            <button class="year-btn" onclick="showYearTable('dental', 'year1', this)">السنة الدراسية الأولى</button>
+            <button class="year-btn" onclick="showYearTable('dental', 'year2', this)">السنة الدراسية الثانية</button>
+            <button class="year-btn" onclick="showYearTable('dental', 'year3', this)">السنة الدراسية الثالثة</button>
+            <button class="year-btn" onclick="showYearTable('dental', 'year4', this)">السنة الدراسية الرابعة</button>
+          </div>
+          <div id="dental-year1" class="year-content">
+            <div class="term-section">
+              <div class="term-title">الترم الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Anatomy</td></tr>
+                  <tr><td>Physiology</td></tr>
+                  <tr><td>Physics</td></tr>
+                  <tr><td>Chemistry</td></tr>
+                  <tr><td>English</td></tr>
+                  <tr><td>Math</td></tr>
+                  <tr><td>IT</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الترم الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Dental Anatomy</td></tr>
+                  <tr><td>Basic of Oral Biology</td></tr>
+                  <tr><td>Dental Materials</td></tr>
+                  <tr><td>Introduction to Dental Lab</td></tr>
+                  <tr><td>English</td></tr>
+                  <tr><td>Health Care</td></tr>
+                  <tr><td>Ethics and Professionalism</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="dental-year2" class="year-content">
+            <div class="term-section">
+              <div class="term-title">الترم الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Principle of Removable Prosthodontics I</td></tr>
+                  <tr><td>Technology of Removable Prosthodontics I</td></tr>
+                  <tr><td>Principle of Fixed Prosthodontics I</td></tr>
+                  <tr><td>Technology of Fixed Prosthodontics I</td></tr>
+                  <tr><td>Occlusion Concepts</td></tr>
+                  <tr><td>Dental Radiography</td></tr>
+                  <tr><td>Contemporary International Issues</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الترم الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Technology of Fixed Prosthodontics II</td></tr>
+                  <tr><td>Principles of Fixed Prosthodontics II</td></tr>
+                  <tr><td>Principles of Removable Prosthodontics II</td></tr>
+                  <tr><td>Profession Ethics</td></tr>
+                  <tr><td>Technology of Removable Prosthodontics II</td></tr>
+                  <tr><td>Healthcare Information Technology and Artificial Intelligence</td></tr>
+                  <tr><td>Ceramic Restoration</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="dental-year3" class="year-content">
+            <div class="term-section">
+              <div class="term-title">الترم الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Advanced Dental Anatomy</td></tr>
+                  <tr><td>Maxillofacial Pathophysiology</td></tr>
+                  <tr><td>Orthodontics</td></tr>
+                  <tr><td>Laboratory Management</td></tr>
+                  <tr><td>English 3</td></tr>
+                  <tr><td>Innovation and Critical Thinking</td></tr>
+                  <tr><td>Effective Communication</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الترم الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Technology of Fixed Prosthodontics II</td></tr>
+                  <tr><td>English 4</td></tr>
+                  <tr><td>Technology of Removable</td></tr>
+                  <tr><td>Principles of Removable</td></tr>
+                  <tr><td>Principles of Fixed</td></tr>
+                  <tr><td>Dental Lab</td></tr>
+                  <tr><td>Maxillofacial</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="dental-year4" class="year-content">
+            <div class="term-section">
+              <div class="term-title">الترم الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>English 4</td></tr>
+                  <tr><td>Total Quality Management in Health Care</td></tr>
+                  <tr><td>History of Technology</td></tr>
+                  <tr><td>Digital Technologies Applications Advanced Removable Prosthodontics I</td></tr>
+                  <tr><td>Digital Technologies Applications Advanced Fixed Prosthodontics I</td></tr>
+                  <tr><td>Technology Of Removable Prosthodontics IV</td></tr>
+                  <tr><td>Technology Of Dental Implants</td></tr>
+                  <tr><td>Principles Of Removable Prosthodontics IV</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الترم الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Digital technologies applications in fixed prosthodontics II</td></tr>
+                  <tr><td>Principles of Fixed Prosthodontics IV</td></tr>
+                  <tr><td>Digital Technologies Applications in Advanced Removable Prosthodontics II</td></tr>
+                  <tr><td>Technology of Fixed Prosthodontics IV</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. تكنولوجيا الإنتاج الدوائي -->
+    <div id="pharma" class="page">
+      <button class="back-btn" onclick="closeDetails('pharma'); back('health','pharma')">رجوع</button>
+      <div class="info">
+        <h2 id="pharmaTitle">تكنولوجيا الإنتاج الدوائي</h2>
+        <div class="sub-grid">
+          <div class="sub-card" onclick="showSectionDetails('pharma-info')"><h3>معلومات عن القسم</h3><p>تعرف على طبيعة الدراسة داخل القسم</p></div>
+          <div class="sub-card" onclick="showSectionDetails('pharma-careers')"><h3>مجالات العمل</h3><p>أين يمكنك العمل بعد التخرج؟</p></div>
+          <div class="sub-card" onclick="showSectionDetails('pharma-subjects')"><h3>الخطة الدراسية (الجدول)</h3><p>اضغط لاختيار الفرقة وعرض المناهج</p></div>
+        </div>
+        <div id="pharma-info" class="details-box">
+          <p>
+            يهدف برنامج تكنولوجيا التصنيع الدوائي إلى إعداد خريجين قادرين على العمل في
+            صناعة الدواء وفقًا لأحدث المعايير العالمية. يدرس الطالب العلوم الأساسية
+            مثل التشريح، الفسيولوجي، الكيمياء، والميكروبيولوجي، بالإضافة إلى تكنولوجيا
+            تصنيع المستحضرات الدوائية، مراقبة الجودة، ضمان الجودة، التعبئة والتغليف،
+            الأتمتة الصناعية، والذكاء الاصطناعي في الصناعات الدوائية. كما يركز البرنامج
+            على التدريب العملي داخل المعامل والمصانع لتنمية المهارات التطبيقية.
+          </p>
+        </div>
+
+        <div id="pharma-careers" class="details-box">
+          <p>
+            يمكن لخريجي البرنامج العمل في مصانع وشركات الأدوية، ومعامل مراقبة الجودة
+            وضمان الجودة (QC & QA)، مصانع المستحضرات الطبية، شركات التعبئة والتغليف
+            الدوائي، مصانع الأجهزة والمستلزمات الطبية، أقسام الإنتاج والتشغيل،
+            الصيانة الصناعية، إدارة سلاسل الإمداد، بالإضافة إلى العمل في مراكز البحث
+            والتطوير، والهيئات الرقابية، واستكمال الدراسات العليا في المجالات
+            الدوائية والهندسية.
+          </p>
+        </div>
+        <div id="pharma-subjects" class="details-box">
+          <div class="years-selector">
+            <button class="year-btn" onclick="showYearTable('pharma', 'year1', this)">السنة الدراسية الأولى</button>
+            <button class="year-btn" onclick="showYearTable('pharma', 'year2', this)">السنة الدراسية الثانية</button>
+            <button class="year-btn" onclick="showYearTable('pharma', 'year3', this)">السنة الدراسية الثالثة</button>
+            <button class="year-btn" onclick="showYearTable('pharma', 'year4', this)">السنة الدراسية الرابعة</button>
+          </div>
+          <div id="pharma-year1" class="year-content">
+            <div class="term-section">
+              <div class="term-title">الترم الأول</div>
+              <table class="subjects-table">
+                <thead>
+                  <tr><th>المادة</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Anatomy</td></tr>
+                  <tr><td>Physiology</td></tr>
+                  <tr><td>Physics</td></tr>
+                  <tr><td>Chemistry</td></tr>
+                  <tr><td>English</td></tr>
+                  <tr><td>Math</td></tr>
+                  <tr><td>IT</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الترم الثاني</div>
+              <table class="subjects-table">
+                <thead>
+                  <tr><th>المادة</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Drug Materials</td></tr>
+                  <tr><td>Pharmacology</td></tr>
+                  <tr><td>Microbiology</td></tr>
+                  <tr><td>Basic Electrical</td></tr>
+                  <tr><td>Basic Machines</td></tr>
+                  <tr><td>English</td></tr>
+                  <tr><td>Professionalism &amp; Health Care</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="pharma-year2" class="year-content">
+            <div class="term-section">
+              <div class="term-title">الترم الأول</div>
+              <table class="subjects-table">
+                <thead>
+                  <tr><th>المادة</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Engineering Drawing</td></tr>
+                  <tr><td>Industrial Electronics</td></tr>
+                  <tr><td>Manufacturing</td></tr>
+                  <tr><td>Mechanics of Materials</td></tr>
+                  <tr><td>Pharmaceutical Technology</td></tr>
+                  <tr><td>Quality Control</td></tr>
+                  <tr><td>Contemporary International Issues</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الترم الثاني</div>
+              <table class="subjects-table">
+                <thead>
+                  <tr><th>المادة</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Electrical Drives &amp; Motors</td></tr>
+                  <tr><td>Health Care &amp; AI</td></tr>
+                  <tr><td>Packaging Technology</td></tr>
+                  <tr><td>Pharmaceutical Technology 2</td></tr>
+                  <tr><td>Profession Ethics</td></tr>
+                  <tr><td>Thermodynamics</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="pharma-year3" class="year-content">
+            <div class="term-section">
+              <div class="term-title">الترم الأول</div>
+              <table class="subjects-table">
+                <thead>
+                  <tr><th>المادة</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Principle of Liquid Dosage Forms</td></tr>
+                  <tr><td>Fluid Mechanics</td></tr>
+                  <tr><td>Basic Principle of Quality Assurance</td></tr>
+                  <tr><td>Mechatronics and Programmable Logic Controllers</td></tr>
+                  <tr><td>English Language-3</td></tr>
+                  <tr><td>Machinery Mechanics</td></tr>
+                  <tr><td>Innovation and Critical Thinking</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الترم الثاني</div>
+              <table class="subjects-table">
+                <thead>
+                  <tr><th>المادة</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Principle of Semi-solid Dosage Forms</td></tr>
+                  <tr><td>Contamination Control in Pharmaceutical Manufacturing</td></tr>
+                  <tr><td>Artificial Intelligence</td></tr>
+                  <tr><td>Industrial Automation and Control System</td></tr>
+                  <tr><td>Machine Design and Production System Technologies</td></tr>
+                  <tr><td>English 4</td></tr>
+                  <tr><td>Layout of Industrial Firm</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="pharma-year4" class="year-content">
+            <div class="term-section">
+              <div class="term-title">الترم الأول</div>
+              <table class="subjects-table">
+                <thead>
+                  <tr><th>المادة</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Principle of Solid Dosage Forms</td></tr>
+                  <tr><td>Manufacturing Processes and Industrial Engineering</td></tr>
+                  <tr><td>Power and Energy Management in Industry</td></tr>
+                  <tr><td>History of Technology</td></tr>
+                  <tr><td>Supply Chain &amp; Process Control</td></tr>
+                  <tr><td>English 4</td></tr>
+                  <tr><td>Total Quality Management in Healthcare</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="term-section">
+              <div class="term-title">الترم الثاني</div>
+              <table class="subjects-table">
+                <thead>
+                  <tr><th>المادة</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Computer Aided Manufacturing</td></tr>
+                  <tr><td>Principles of Sterile Dosage Form</td></tr>
+                  <tr><td>Digital Manufacturing and Industrial Robotics</td></tr>
+                  <tr><td>Advanced Quality Control</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <!-- 3. تكنولوجيا الرعاية الصحية -->
+      <div id="care" class="page">
+    <button class="back-btn" onclick="closeDetails('care'); back('health','care')">رجوع</button>
+
+    <div class="info">
+      <h2 id="careTitle">تكنولوجيا الرعاية الصحية</h2>
+
+      <div class="sub-grid">
+        <div class="sub-card" onclick="showSectionDetails('care-info')">
+          <h3>معلومات عن القسم</h3>
+          <p>تعرف على طبيعة الدراسة داخل القسم</p>
+        </div>
+
+        <div class="sub-card" onclick="showSectionDetails('care-careers')">
+          <h3>مجالات العمل</h3>
+          <p>أين يمكنك العمل بعد التخرج؟</p>
+        </div>
+
+        <div class="sub-card" onclick="showSectionDetails('care-subjects')">
+          <h3>الخطة الدراسية (الجدول)</h3>
+          <p>اضغط لاختيار الفرقة وعرض المناهج</p>
+        </div>
+      </div>
+
+      <div id="care-info" class="details-box">
+        <p>
+          يهدف برنامج تكنولوجيا الرعاية الصحية إلى إعداد كوادر متخصصة تمتلك المعرفة
+          الطبية والتكنولوجية اللازمة لدعم المنظومة الصحية الحديثة. يدرس الطالب
+          العلوم الأساسية مثل التشريح ووظائف الأعضاء، بالإضافة إلى الأجهزة الطبية،
+          وأنظمة المعلومات الصحية، والذكاء الاصطناعي، وإدارة الجودة وسلامة المرضى،
+          مع التركيز على التدريب العملي داخل المعامل والمنشآت الصحية.
+        </p>
+      </div>
+
+      <div id="care-careers" class="details-box">
+        <p>
+          يمكن لخريجي البرنامج العمل في المستشفيات الحكومية والخاصة، والمراكز
+          الطبية، وشركات الأجهزة والمعدات الطبية، وشركات التكنولوجيا الصحية،
+          ومراكز التحاليل والأشعة، وإدارات الجودة وسلامة المرضى، وأنظمة المعلومات
+          الصحية، ومراكز البحث والتطوير، والمؤسسات الصحية المختلفة.
+        </p>
+      </div>
+
+      <div id="care-subjects" class="details-box">
+
+        <div class="years-selector">
+          <button class="year-btn" onclick="showYearTable('care', 'year1', this)">السنة الدراسية الأولى</button>
+          <button class="year-btn" onclick="showYearTable('care', 'year2', this)">السنة الدراسية الثانية</button>
+          <button class="year-btn" onclick="showYearTable('care', 'year3', this)">السنة الدراسية الثالثة</button>
+          <button class="year-btn" onclick="showYearTable('care', 'year4', this)">السنة الدراسية الرابعة</button>
+        </div>
+
+        <!-- السنة الأولى -->
+        <div id="care-year1" class="year-content">
+
+          <div class="term-section">
+            <div class="term-title">الترم الأول</div>
+
+            <table class="subjects-table">
+              <thead>
+                <tr><th>المادة</th></tr>
+              </thead>
+
+              <tbody>
+                <tr><td>Anatomy</td></tr>
+                <tr><td>Physiology</td></tr>
+                <tr><td>Physics</td></tr>
+                <tr><td>Chemistry</td></tr>
+                <tr><td>English</td></tr>
+                <tr><td>Math</td></tr>
+                <tr><td>IT</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="term-section">
+            <div class="term-title">الترم الثاني</div>
+
+            <table class="subjects-table">
+              <thead>
+                <tr><th>المادة</th></tr>
+              </thead>
+
+              <tbody>
+                <tr><td>Microbiology</td></tr>
+                <tr><td>Health Assessment</td></tr>
+                <tr><td>Professionalism and Code of Ethics</td></tr>
+                <tr><td>Pharmacology</td></tr>
+                <tr><td>Health Care Facilities and Safety</td></tr>
+                <tr><td>Fundamental of Health Care</td></tr>
+                <tr><td>English-II</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- السنة الثانية -->
+        <div id="care-year2" class="year-content">
+
+          <div class="term-section">
+            <div class="term-title">الترم الأول</div>
+
+            <table class="subjects-table">
+              <thead>
+                <tr><th>المادة</th></tr>
+              </thead>
+
+              <tbody>
+                <tr><td>Pediatric Care</td></tr>
+                <tr><td>Quality Management</td></tr>
+                <tr><td>Infection Prevention and Control in Health Care</td></tr>
+                <tr><td>Applied Nutrition</td></tr>
+                <tr><td>Critical Care</td></tr>
+                <tr><td>Contemporary International Issues</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="term-section">
+            <div class="term-title">الترم الثاني</div>
+
+            <table class="subjects-table">
+              <thead>
+                <tr><th>المادة</th></tr>
+              </thead>
+
+              <tbody>
+                <tr><td>Psychiatric and Mental Health Care</td></tr>
+                <tr><td>Community and Gerontology Care</td></tr>
+                <tr><td>Artificial Intelligence</td></tr>
+                <tr><td>Healthcare Information Technology and Artificial Intelligence</td></tr>
+                <tr><td>Profession Ethics</td></tr>
+                <tr><td>Health Care Documentations</td></tr>
+                <tr><td>Graduation Project</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- السنة الثالثة -->
+        <div id="care-year3" class="year-content">
+
+          <div class="term-section">
+            <div class="term-title">الترم الأول</div>
+            <p style="text-align:center; padding:15px; color:#aaa;">
+              لم يتم توفير بيانات الترم الأول.
+            </p>
+          </div>
+
+          <div class="term-section">
+            <div class="term-title">الترم الثاني</div>
+
+            <table class="subjects-table">
+              <thead>
+                <tr><th>المادة</th></tr>
+              </thead>
+
+              <tbody>
+                <tr><td>Advanced Critical Care 1</td></tr>
+                <tr><td>Field Training</td></tr>
+                <tr><td>English 4</td></tr>
+                <tr><td>Quality and Risk Management in Health Care Setting</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- السنة الرابعة -->
+        <div id="care-year4" class="year-content">
+
+          <div class="term-section">
+            <div class="term-title">الترم الأول</div>
+            <p style="text-align:center; padding:15px; color:#aaa;">
+              لم يتم توفير بيانات الترم الأول.
+            </p>
+          </div>
+
+          <div class="term-section">
+            <div class="term-title">الترم الثاني</div>
+
+            <table class="subjects-table">
+              <thead>
+                <tr><th>المادة</th></tr>
+              </thead>
+
+              <tbody>
+                <tr><td>Informatics in Health Care</td></tr>
+                <tr><td>Forensic Medicine and Poisons</td></tr>
+                <tr><td>Nutritional Management of Critically Ill Patient</td></tr>
+                <tr><td>Scientific Research</td></tr>
+                <tr><td>Ethical and Legal Aspects in Critical Care</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+    <!-- 4. تكنولوجيا المعلومات الصحية (IT Health) -->
+    <div id="healthit" class="page">
+      <button class="back-btn" onclick="closeDetails('healthit'); back('health','healthit')">رجوع</button>
+      <div class="info">
+        <h2 id="healthItTitle">IT Health (تكنولوجيا المعلومات الصحية)</h2>
+        <div class="sub-grid">
+          <div class="sub-card" onclick="showSectionDetails('healthit-info')"><h3>معلومات عن القسم</h3><p>تعرف على طبيعة الدراسة داخل القسم</p></div>
+          <div class="sub-card" onclick="showSectionDetails('healthit-careers')"><h3>مجالات العمل</h3><p>أين يمكنك العمل بعد التخرج؟</p></div>
+          <div class="sub-card" onclick="showSectionDetails('healthit-subjects')"><h3>الخطة الدراسية (الجدول)</h3><p>اضغط لاختيار الفرقة وعرض المناهج</p></div>
+        </div>
+        
+        <div id="healthit-info" class="details-box">
+          <p>يعد قسم <strong>تكنولوجيا المعلومات الصحية (IT Health)</strong> حلقة الوصل الحيوية بين العلوم الطبية والتقنيات البرمجية الحديثة. يهدف القسم إلى إعداد كوادر تقنية قادرة على إدارة وتطوير الأنظمة الصحية الرقمية، وتأمين السجلات الطبية الإلكترونية، وتطبيق تقنيات الذكاء الاصطناعي لتحليل البيانات الطبية بما يسهم في رفع كفاءة الرعاية الصحية والمستشفيات الذكية.</p>
+        </div>
+        
+        <div id="healthit-careers" class="details-box">
+          <p>يمكن للخريجين العمل في مجالات واسعة ومتنوعة تشهد طلباً هائلاً في سوق العمل، ومنها:</p>
+          <ul>
+            <li>إدارة وتطوير نظم المعلومات بالمستشفيات والمراكز الطبية (HIS).</li>
+            <li>تحليل البيانات الصحية والطبية الكبرى (Healthcare Data Analyst).</li>
+            <li>تأمين وحماية البيانات الصحية السحابية والشبكات الطبية.</li>
+            <li>الشركات التقنية المتخصصة في بناء تطبيقات الذكاء الاصطناعي الطبي والسجلات الإلكترونية (EMR).</li>
+            <li>إدارة مشاريع المعلوماتية الصحية (Health Informatics Project Manager).</li>
+          </ul>
+        </div>
+        
+        <div id="healthit-subjects" class="details-box">
+          <div class="years-selector">
+            <button class="year-btn" onclick="showYearTable('healthit', 'year1', this)">السنة الدراسية الأولى</button>
+            <button class="year-btn" onclick="showYearTable('healthit', 'year2', this)">السنة الدراسية الثانية</button>
+            <button class="year-btn" onclick="showYearTable('healthit', 'year3', this)">السنة الدراسية الثالثة</button>
+            <button class="year-btn" onclick="showYearTable('healthit', 'year4', this)">السنة الدراسية الرابعة</button>
+          </div>
+          
+          <div id="healthit-year1" class="year-content">
+            <div class="term-section">
+              <div class="term-title">الترم الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Anatomy.</td></tr>
+                  <tr><td>Physiology.</td></tr>
+                  <tr><td>chemistry.</td></tr>
+                  <tr><td>Physics.</td></tr>
+                  <tr><td>Mathematics.</td></tr>
+                  <tr><td>Information Technology (IT).</td></tr>
+                  <tr><td>English 1.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="term-section">
+              <div class="term-title">الترم الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Basics of Health Information Management-HIM.</td></tr>
+                  <tr><td>Healthcare information Technology and artificial intelligence.</td></tr>
+                  <tr><td>foundations of health information systems (HIS).</td></tr>
+                  <tr><td>Introduction to Health care systems.</td></tr>
+                  <tr><td>Professionalism and code of ethics in healthcare.</td></tr>
+                  <tr><td>Healthcare facility and safety.</td></tr>
+                  <tr><td>concepts of health and disease.</td></tr>
+                  <tr><td>English Language(2).</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div id="healthit-year2" class="year-content">
+            <div class="term-section">
+              <div class="term-title">الترم الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Medical documentation Technologies.</td></tr>
+                  <tr><td>Electronic medical records and coding system(EMR).</td></tr>
+                  <tr><td>Picture Archiving communication system (PACS) .</td></tr>
+                  <tr><td>Alternative Health record.</td></tr>
+                  <tr><td>smart skills.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="term-section">
+              <div class="term-title">الترم الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Healthcare information Technology and Artificial Intelligence.</td></tr>
+                  <tr><td>Basics of Research Methodology .</td></tr>
+                  <tr><td>Biostatistics</td></tr>
+                  <tr><td>Legal Aspects of Health information management.</td></tr>
+                  <tr><td>Profession Ethics.</td></tr>
+                  <tr><td>Health informatics Project management.</td></tr>
+                  <tr><td>Graduation Project.</td></tr>
+                  <tr><td>Egyptian Laborlaw.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div id="healthit-year3" class="year-content">
+            <div class="term-section">
+              <div class="term-title">الترم الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Artificial intelligence technological applications in Healhthcare.</td></tr>
+                  <tr><td>Patient workflow (patient journey).</td></tr>
+                  <tr><td>Innovation and critical thinking.</td></tr>
+                  <tr><td>English Language.</td></tr>
+                  <tr><td>Healthcare databases.</td></tr>
+                  <tr><td>Fundamentals oF computer Programming.</td></tr>
+                  <tr><td>effective communication.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="term-section">
+              <div class="term-title">الترم الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Healthcare system Analysis.</td></tr>
+                  <tr><td>Health Information security.</td></tr>
+                  <tr><td>Quality & Accreditation in Healthcare.</td></tr>
+                  <tr><td>Healthcare financial management.</td></tr>
+                  <tr><td>English Language.</td></tr>
+                  <tr><td>Data Mining.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div id="healthit-year4" class="year-content">
+            <div class="term-section">
+              <div class="term-title">الترم الأول</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Total Quality management in Healthcare.</td></tr>
+                  <tr><td>Advanced Health information Research.</td></tr>
+                  <tr><td>Basic of marketing and business.</td></tr>
+                  <tr><td>Healthcare data engineering and programming.</td></tr>
+                  <tr><td>History of Technology.</td></tr>
+                  <tr><td>(Healthcare platforms for Initiatives)cse studies.</td></tr>
+                  <tr><td>Human resources management.</td></tr>
+                  <tr><td>English Language.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="term-section">
+              <div class="term-title">الترم الثاني</div>
+              <table class="subjects-table">
+                <thead><tr><th>المادة</th></tr></thead>
+                <tbody>
+                  <tr><td>Introduction to management and Leadersihp.</td></tr>
+                  <tr><td>Advanced healthcare information management and office automation and (AI).</td></tr>
+                  <tr><td>Medical imaging system planning.</td></tr>
+                  <tr><td>Healthcare data analytics.</td></tr>
+                  <tr><td>Emerging technologyies in Healthcare system.</td></tr>
+                  <tr><td>Graduation project.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
